@@ -469,7 +469,10 @@ print(f"Precision: {precision_score(y_test, y_pred_lr):.4f}")
 print(f"Recall   : {recall_score(y_test, y_pred_lr):.4f}")
 print(f"F1 Score : {f1_score(y_test, y_pred_lr):.4f}")
 auc_lr = roc_auc_score(y_test, y_prob_lr)
+fpr_lr, tpr_lr, _ = roc_curve(y_test, y_prob_lr)
+ks_lr = max(tpr_lr - fpr_lr)
 print(f"ROC-AUC  : {auc_lr:.4f}")
+print(f"KS       : {ks_lr:.4f}")
 
 # ---- Random Forest ----
 print("\n--- Random Forest ---")
@@ -483,7 +486,10 @@ print(f"Precision: {precision_score(y_test, y_pred_rf):.4f}")
 print(f"Recall   : {recall_score(y_test, y_pred_rf):.4f}")
 print(f"F1 Score : {f1_score(y_test, y_pred_rf):.4f}")
 auc_rf = roc_auc_score(y_test, y_prob_rf)
+fpr_rf, tpr_rf, _ = roc_curve(y_test, y_prob_rf)
+ks_rf = max(tpr_rf - fpr_rf)
 print(f"ROC-AUC  : {auc_rf:.4f}")
+print(f"KS       : {ks_rf:.4f}")
 
 # 特征重要性 (RF)
 rf_importance = pd.DataFrame({
